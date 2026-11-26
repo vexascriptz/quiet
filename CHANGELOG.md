@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- **Profile version is always 1.** The profiles, the website and the command line all use Apple's `PayloadVersion` 1. The time-based version is gone, and `--version` accepts only 1. Replacement depends on the shared identifiers. Not yet confirmed on a device.
+- **Privacy wording.** The install text and the security page say that encryption protects lookups in transit, that AdGuard DNS can see them, and that other network traffic may still reveal the sites you visit.
+- **Website.** The site no longer loads fonts from Google. Its home screen describes the profile before it is installed, so it no longer says DNS is on.
+- **Quick install.** The site has a button that links to a static Standard profile in `site/profiles/`.
+
+### Fixed
+- `wg` accepts a WireGuard config saved with a byte-order mark. Before, it rejected a valid config.
+- `wg` no longer prints a traceback for a config that isn't UTF-8 text. It says what to fix.
+- A missing `wg` input file gives a message that names the file.
+
+### Added
+- `presets` and `profile` finish by pointing to the iPhone install guide.
+- `python3 -m quiet` with no command lists the commands.
+- A test that keeps `site/profiles/Quiet-DNS-Standard.mobileconfig` identical to the generator's output, so the two can't drift apart.
+
+### Tests
+- 61 automated tests, up from 55.
+
 ## 2.2.0
 
 ### Changed

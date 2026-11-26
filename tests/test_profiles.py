@@ -2,6 +2,7 @@ import itertools
 import plistlib
 import unittest
 import uuid
+from pathlib import Path
 
 from quiet import profiles
 from quiet.__main__ import PRESETS
@@ -139,6 +140,11 @@ class ProfileTests(unittest.TestCase):
         data = build(Settings())
         data["ConsentText"]["default"] = "   "
         self.assertTrue(any("ConsentText" in p for p in profiles.check_profile(data)))
+
+    def test_static_standard_profile_matches_the_generator(self):
+        # site/profiles/ holds a committed copy for the Quick install button. It must not drift.
+        static = Path(__file__).resolve().parent.parent / "site" / "profiles" / "Quiet-DNS-Standard.mobileconfig"
+        self.assertEqual(plistlib.loads(static.read_bytes()), build(Settings()))
 
 
 if __name__ == "__main__":

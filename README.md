@@ -2,6 +2,16 @@
 
 Quiet DNS sends your DNS lookups over an encrypted connection to AdGuard DNS, with the filtering you choose. It makes iPhone and Mac profiles that set this up, and it can point a WireGuard config at the same DNS.
 
+## Start here
+
+If you just want the profile for your iPhone:
+
+1. **Choose your settings** on the website. You can open `site/index.html` in a browser to try them, but downloads work from a hosted copy of the site (see Quick start).
+2. **Install the profile.** The step-by-step guide is [docs/install-iphone.md](docs/install-iphone.md). The hosted site also has a Quick install button for the Standard profile.
+3. **Check that it works** with the checks in that guide.
+
+Prefer the terminal? `python3 -m quiet presets` builds the four preset profiles into `dist/`.
+
 ## What's in the project
 
 | Path | What it is |

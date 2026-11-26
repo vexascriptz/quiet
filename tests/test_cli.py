@@ -87,6 +87,41 @@ class CliTests(unittest.TestCase):
         self.assertIn("error:", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
 
+    def test_missing_input_message_names_the_file(self):
+        result = run("wg", str(self.tmp / "absent.conf"), "-o", str(self.tmp / "out.conf"))
+        self.assertIn("can't find", result.stderr)
+        self.assertIn("absent.conf", result.stderr)
+
+    def test_wg_accepts_a_config_saved_with_a_byte_order_mark(self):
+        conf = self.tmp / "my.conf"
+        conf.write_bytes(b"\xef\xbb\xbf" + SAMPLE_CONF.encode("utf-8"))
+        out = self.tmp / "quiet.conf"
+        result = run("wg", str(conf), "-o", str(out))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        text = out.read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("[Interface]"))
+        self.assertNotIn("10.2.0.1", text)
+
+    def test_wg_non_utf8_config_is_a_clean_error(self):
+        conf = self.tmp / "latin1.conf"
+        conf.write_bytes(b"# caf\xe9\n" + SAMPLE_CONF.encode("utf-8"))
+        result = run("wg", str(conf), "-o", str(self.tmp / "out.conf"))
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("UTF-8", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
+    def test_running_with_no_command_lists_the_commands(self):
+        result = run()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("usage:", result.stdout)
+        self.assertIn("presets", result.stdout)
+
+    def test_building_a_profile_points_to_the_install_guide(self):
+        target = self.tmp / "custom.mobileconfig"
+        result = run("profile", "-o", str(target))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("docs/install-iphone.md", result.stdout)
+
     def test_signed_profiles_verify_and_match_the_unsigned_bytes(self):
         if shutil.which("openssl") is None:
             self.skipTest("openssl is not installed")

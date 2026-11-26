@@ -65,12 +65,31 @@ def _inside_project(path: Path) -> bool:
         return False
 
 
+def _read_config(path: Path) -> str:
+    """Read a WireGuard config as text. A byte-order mark, which some editors add, is ignored."""
+    try:
+        raw = path.read_bytes()
+    except FileNotFoundError:
+        raise OSError(f"can't find {path}. Check the file name and try again.") from None
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise wireguard.WireGuardError(
+            f"{path} isn't plain UTF-8 text. Save it as UTF-8 and try again.") from None
+
+
+def _print_next_step() -> None:
+    print("Next: install the profile on your iPhone. "
+          "The steps are in docs/install-iphone.md, in the project folder.")
+
+
 def _cmd_presets(args: argparse.Namespace) -> int:
     version = args.version
     # Build and check every preset before writing anything, so a failure never leaves a mix of files.
     built = [(args.out / name, _build(s, version)) for name, s in PRESETS]
     for path, raw in built:
         _write(path, raw, args.sign, args.chain)
+    _print_next_step()
     return 0
 
 
@@ -85,6 +104,7 @@ def _cmd_profile(args: argparse.Namespace) -> int:
     )
     raw = _build(s, args.version)
     _write(args.output, raw, args.sign, args.chain)
+    _print_next_step()
     return 0
 
 
@@ -95,7 +115,7 @@ def _cmd_wg(args: argparse.Namespace) -> int:
     if args.output.exists() and not args.force:
         raise OSError(f"{args.output} already exists; use --force to replace it")
 
-    text = args.config.read_text(encoding="utf-8")
+    text = _read_config(args.config)
     old = wireguard.current_dns(text)
     new = wireguard.retarget_dns(text, args.mode)
 
@@ -116,7 +136,7 @@ def _cmd_wg(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m quiet",
                                      description="Build Quiet DNS profiles and WireGuard configs.")
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command")
 
     p = sub.add_parser("presets", help="build the four preset profiles")
     p.add_argument("--out", type=Path, default=PROJECT / "dist", help="output folder (default: dist/)")
@@ -147,6 +167,9 @@ def main(argv: list[str] | None = None) -> int:
     w.set_defaults(func=_cmd_wg)
 
     args = parser.parse_args(argv)
+    if not hasattr(args, "func"):  # no command given: show the choices instead of a bare error
+        parser.print_help()
+        return 1
     try:
         return args.func(args)
     except (profiles.ProfileError, signing.SigningError, wireguard.WireGuardError, OSError) as exc:
