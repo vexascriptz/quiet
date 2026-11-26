@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadVersion</key><integer>1</integer>
+  <key>PayloadIdentifier</key><string>com.quiet.webclip.profile</string>
+  <key>PayloadUUID</key><string>032F565D-8291-46DA-9F9F-0B83656D17C6</string>
+  <key>PayloadDisplayName</key><string>Quiet Web Clip</string>
+  <key>PayloadOrganization</key><string>Quiet</string>
+  <key>PayloadDescription</key><string>Adds the Quiet website to your Home Screen. Does not change DNS settings.</string>
+  <key>PayloadRemovalDisallowed</key><false/>
+  <key>ConsentText</key><dict><key>default</key><string>This profile adds a removable Quiet Home Screen shortcut. It does not change DNS, install a VPN, or manage your device. Open Quiet from your Home Screen to configure DNS separately.</string></dict>
+  <key>PayloadContent</key>
+  <array><dict>
+    <key>PayloadType</key><string>com.apple.webClip.managed</string>
+    <key>PayloadVersion</key><integer>1</integer>
+    <key>PayloadIdentifier</key><string>com.quiet.webclip.settings</string>
+    <key>PayloadUUID</key><string>C2DE4B87-6BA4-4B60-A379-7EE3F1CA9B32</string>
+    <key>PayloadDisplayName</key><string>Quiet</string>
+    <key>Label</key><string>Quiet</string>
+    <key>URL</key><string>https://vexascriptz.github.io/quiet/site/</string>
+    <key>FullScreen</key><true/>
+    <key>IsRemovable</key><true/>
+    <key>Precomposed</key><true/>
+    <key>Icon</key><data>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</data>
+  </dict></array>
+</dict>
+</plist>

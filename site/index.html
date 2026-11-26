@@ -31,7 +31,31 @@
 
 <noscript><p class="wrap">This page needs JavaScript to build the profile.</p></noscript>
 
-<div class="wrap">
+<div class="wrap clip-landing" id="clip-landing">
+  <header class="bar"><span class="brand"><span class="mark" aria-hidden="true"></span>Quiet</span></header>
+  <main class="screen" aria-labelledby="clip-title">
+    <div class="head">
+      <img class="clip-icon" src="icons/apple-touch-icon.png" width="76" height="76" alt="">
+      <h1 class="title" id="clip-title">Quiet DNS</h1>
+      <p class="intro">A quieter internet, right from your Home Screen.</p>
+    </div>
+    <div class="group clip-panel">
+      <h2 class="block-title">Install Quiet</h2>
+      <p>First add the Quiet Web Clip to your iPhone or iPad. Then open Quiet from your Home Screen to configure DNS.</p>
+      <a class="btn" href="profiles/Quiet-Web-Clip.mobileconfig">Install Web Clip</a>
+      <ol class="steps">
+        <li>Open this page in Safari and tap Install Web Clip. Allow the profile download.</li>
+        <li>Open Settings, tap Profile Downloaded, then follow Apple's installation prompts.</li>
+        <li>Return to your Home Screen and tap Quiet.</li>
+      </ol>
+      <p class="fine">This first profile adds only a removable website icon. It does not change DNS. Install only on a device you are authorized to configure.</p>
+    </div>
+    <details><summary>Already installed?</summary><p>Open Quiet using its Home Screen icon rather than this Safari tab. If the icon opens in a browser instead of full screen, the Web Clip may not be supported on your device.</p></details>
+    <p class="foot">Quiet is a website, not a native app. No account required. iPhone and iPad installation is not yet verified on physical devices.</p>
+  </main>
+</div>
+
+<div class="wrap" id="quiet-app" hidden>
 
   <header class="bar">
     <a class="back" href="#home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg>Home</a>
@@ -48,7 +72,7 @@
 
       <section class="widget" id="widget" aria-labelledby="w-title">
         <div class="widget-main">
-          <h2 class="widget-title" id="w-title">Profile ready to configure</h2>
+          <h2 class="widget-title" id="w-title">Quiet DNS configuration</h2>
           <p class="widget-sub" id="w-sub">Designed to block ads and trackers after installation.</p>
         </div>
         <label class="switch">
@@ -61,7 +85,6 @@
         </div>
       </section>
 
-      <div class="actions"><a class="btn" href="#guide">Get started</a><p class="next">Guided installation, verification and help. <a href="#profile">Advanced setup</a></p></div>
       <nav aria-label="Sections">
         <ul class="tiles">
           <li><a class="tile" href="#filters"><span class="tile-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filters"/></svg></span><span>Filters</span></a></li>
@@ -73,7 +96,7 @@
         </ul>
       </nav>
 
-      <p class="foot">Quiet is not affiliated with AdGuard or Proton. The profiles have not been tested on an iPhone yet.</p>
+      <p class="foot">The widget shows your chosen configuration, not live DNS status. <a href="#guide">Setup and diagnostics</a></p>
     </section>
 
     <!-- Guided setup -->
@@ -91,7 +114,7 @@
       </div>
       <div class="group guide-panel">
         <h2 class="block-title">1. Get your profile</h2>
-        <p>Use your current configuration on the <a href="#profile">Profile screen</a>. Download in Safari on the device you want to set up.</p>
+        <p>Use your current configuration on the <a href="#profile">Profile screen</a>. Follow the device’s download and installation prompts.</p>
         <a class="btn" href="#profile">Review and download</a>
         <label class="guide-check"><input type="checkbox" id="guide-downloaded"> I downloaded my profile</label>
         <p class="fine" id="guide-expiry">On iPhone and iPad, install within 8 minutes of downloading. If the prompt disappears, download again.</p>
@@ -248,10 +271,10 @@
     <section class="screen" id="screen-install" aria-labelledby="title-install" hidden>
       <div class="head">
         <h1 class="title" id="title-install" tabindex="-1">Install</h1>
-        <p class="intro">Install the profile on your iPhone in four steps.</p>
+        <p class="intro">The Web Clip is separate from DNS. Install the DNS configuration in Settings using the steps below, or use the <a href="#guide">guided checklist</a>.</p>
       </div>
       <ol class="steps">
-        <li>Download the profile on the Profile screen. If Safari asks to download a configuration profile, tap <strong>Allow</strong>.</li>
+        <li>Download the DNS profile on the Profile screen. If iOS asks to download a configuration profile, tap <strong>Allow</strong>.</li>
         <li>Open <strong>Settings</strong> and tap <strong>Profile Downloaded</strong> near the top.</li>
         <li>Tap <strong>Install</strong>, enter your passcode, tap <strong>Install</strong> again, then tap <strong>Done</strong>.</li>
         <li>Check the result. <strong>Settings › General › VPN &amp; Device Management</strong> should list Quiet DNS. Then load a page full of ads, or run a DNS test.</li>
@@ -320,6 +343,7 @@
   </main>
 </div>
 
+<script src="webclip.js"></script>
 <script src="core.js"></script>
 <script src="app.js"></script>
 <script src="guide.js"></script>

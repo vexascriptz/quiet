@@ -26,9 +26,7 @@ python3 -m quiet profile -o my.mobileconfig --adult --tls
 python3 -m quiet wg my-tunnel.conf -o ~/Desktop/quiet-tunnel.conf
 ```
 
-Open `site/index.html` in a browser to use the site. To download profiles from the page, host the `site/` folder on any static web host. Some previews block file downloads.
-
-On iPhone, open the hosted site in Safari, tap Share, then Add to Home Screen. It opens full screen with the Quiet icon.
+Open the public GitHub Pages site in Safari on iPhone or iPad, download the separate Quiet Web Clip profile, install it in Settings, then launch Quiet from its Home Screen icon. The full-screen web app displays the original six-tile dashboard. Browser tabs display the installer instead. DNS profiles are configured and installed separately, with Apple's confirmation prompts.
 
 ## One entry on iPhone
 
@@ -59,8 +57,13 @@ Quiet is not affiliated with AdGuard or Proton.
 
 ## Guided setup and verification
 
-The home screen now opens a three-step installation checklist. Select iPhone/iPad or Mac, review and download the configuration, confirm installation in Settings, then check AdGuard's official DNS diagnostics. The checklist records manual confirmations only, in session storage; it is not an operating-system status indicator. Switching device or editing the configuration clears the checklist.
+The Install screen links to a three-step installation checklist. Select iPhone/iPad or Mac, review and download the configuration, confirm installation in Settings, then check AdGuard's official DNS diagnostics. The checklist records manual confirmations only, in session storage; it is not an operating-system status indicator. Switching device or editing the configuration clears the checklist.
 
 The download health check validates the hosted Standard profile's basic XML structure, endpoint and MIME type. It never claims to verify active system DNS. The troubleshooting section covers expired downloads, conflicting DNS configurations, filtering limits and service availability. Official instructions: https://support.apple.com/en-us/102400 and https://support.apple.com/guide/mac-help/mh35561/mac .
 
 Real Apple-device installation, replacement and signed distribution still need verification.
+
+## Web Clip onboarding
+The Web Clip profile (`site/profiles/Quiet-Web-Clip.mobileconfig`) contains a single `com.apple.webClip.managed` payload, a PNG icon, a stable identifier, and the canonical GitHub Pages URL. It is removable and does not configure DNS. It must remain separate from DNS profiles so replacing DNS settings does not replace the icon. For a different host, update the Web Clip URL before publishing.
+
+The website checks standalone display mode before showing the dashboard. This is a UX gate only: iOS does not expose a public API to prove that a particular Web Clip profile is installed. A manually added Home Screen web app can also report standalone mode. Public static profile URLs cannot be access-controlled by this gate. Removing the icon does not remove a separately installed DNS profile. Test installation, standalone detection, and DNS downloads on physical iOS devices before shipping.

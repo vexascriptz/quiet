@@ -44,8 +44,8 @@
     $("note-block_ads").hidden = !state.block_adult;
 
     // Home screen widget
-    $("widget").classList.remove("is-on");
-    $("w-title").textContent = s.enabled ? "DNS configuration" : "Pause profile selected";
+    $("widget").classList.toggle("is-on", s.enabled);
+    $("w-title").textContent = s.enabled ? "Quiet DNS configuration" : "Pause profile selected";
     $("w-sub").textContent = s.enabled ? ACTIVE_SUB[key] : "The generated profile is configured to pause DNS.";
     $("w-meta").textContent = s.enabled
       ? FILTER_LABEL[key] + " filter, using " + transport
@@ -75,6 +75,7 @@
   }
 
   function download() {
+    if (!window.QuietLaunch || !QuietLaunch.isStandalone()) return;
     var s = normalized();
     var name = fileName(s);
     // Apple profile format version is fixed at 1.
@@ -123,6 +124,9 @@
     });
   });
   $("download").addEventListener("click", download);
+  $("standard-download").addEventListener("click", function (event) {
+    if (!window.QuietLaunch || !QuietLaunch.isStandalone()) event.preventDefault();
+  });
 
   // Website preferences. They are remembered in this browser only, and never touch the profile.
   // Storage can be blocked (private windows, some previews), so every read and write is guarded.
