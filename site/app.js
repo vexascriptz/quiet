@@ -63,7 +63,10 @@
       ? (r.ipv4.length + r.ipv6.length) + " addresses included"
       : "Not included";
     $("warn").hidden = !(s.enabled && s.failover);
-    $("download").textContent = s.enabled ? "Download profile" : "Download paused profile";
+    var standard = s.enabled && key === "default" && !s.use_tls && s.bootstrap_ips && !s.failover;
+    $("standard-download").hidden = !standard;
+    $("download").hidden = standard;
+    $("download").textContent = s.enabled ? "Download custom profile" : "Download paused profile";
     $("next-step").textContent = s.enabled
       ? "Install in Settings. Verify the profile is listed and test DNS afterwards."
       : "Install it to pause Quiet DNS. Install the normal profile again to turn it back on.";

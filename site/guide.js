@@ -9,10 +9,14 @@
     try { return JSON.parse(sessionStorage.getItem(key) || "{}") || {}; }
     catch (_) { return {}; }
   }
+  function configuration() {
+    return ["enabled", "block_ads", "block_adult", "use_tls", "bootstrap_ips", "failover"].map(function (id) { return $(id).checked; }).join(",");
+  }
   function save() {
     try {
       sessionStorage.setItem(key, JSON.stringify({
         device: device.value,
+        configuration: configuration(),
         steps: ids.map(function (id) { return $(id).checked; })
       }));
     } catch (_) { /* Works without storage. */ }
@@ -32,7 +36,7 @@
   var previous = read();
   if (previous.device === "mac" || previous.device === "ios") device.value = previous.device;
   ids.forEach(function (id, i) {
-    $(id).checked = Array.isArray(previous.steps) && previous.steps[i] === true;
+    $(id).checked = previous.configuration === configuration() && Array.isArray(previous.steps) && previous.steps[i] === true;
     $(id).addEventListener("change", function () { render(); save(); });
   });
   function reset() {
