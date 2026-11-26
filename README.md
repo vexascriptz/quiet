@@ -56,3 +56,11 @@ Every Quiet DNS profile has the same name, identifier and UUID. Apple profile fo
 - **Local network names may stop resolving** while Quiet DNS is on, because the encrypted resolver can't see your network. See [docs/settings.md](docs/settings.md).
 
 Quiet is not affiliated with AdGuard or Proton.
+
+## Guided setup and verification
+
+The home screen now opens a three-step installation checklist. Select iPhone/iPad or Mac, review and download the configuration, confirm installation in Settings, then check AdGuard's official DNS diagnostics. The checklist records manual confirmations only, in session storage; it is not an operating-system status indicator. Switching device or editing the configuration clears the checklist.
+
+The download health check validates the hosted Standard profile's basic XML structure, endpoint and MIME type. It never claims to verify active system DNS. The troubleshooting section covers expired downloads, conflicting DNS configurations, filtering limits and service availability. Official instructions: https://support.apple.com/en-us/102400 and https://support.apple.com/guide/mac-help/mh35561/mac .
+
+Real Apple-device installation, replacement and signed distribution still need verification.

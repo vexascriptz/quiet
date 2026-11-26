@@ -61,7 +61,7 @@
         </div>
       </section>
 
-      <div class="actions"><a class="btn" href="profiles/Quiet-DNS-Standard.mobileconfig">Quick install: Standard</a><p class="next">Open in Safari, then follow the <a href="#install">installation guide</a>. This site cannot detect whether DNS is active.</p></div>
+      <div class="actions"><a class="btn" href="#guide">Get started</a><p class="next">Guided installation, verification and help. <a href="#profile">Advanced setup</a></p></div>
       <nav aria-label="Sections">
         <ul class="tiles">
           <li><a class="tile" href="#filters"><span class="tile-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filters"/></svg></span><span>Filters</span></a></li>
@@ -74,6 +74,63 @@
       </nav>
 
       <p class="foot">Quiet is not affiliated with AdGuard or Proton. The profiles have not been tested on an iPhone yet.</p>
+    </section>
+
+    <!-- Guided setup -->
+    <section class="screen" id="screen-guide" aria-labelledby="title-guide" hidden>
+      <div class="head">
+        <h1 class="title" id="title-guide" tabindex="-1">Get started</h1>
+        <p class="intro">Three steps to install and check Quiet DNS. Only install a profile on a device you are authorized to configure.</p>
+      </div>
+      <div class="group guide-panel">
+        <label class="guide-label" for="guide-device">Installing on</label>
+        <select id="guide-device"><option value="ios">iPhone or iPad</option><option value="mac">Mac</option></select>
+        <label for="guide-progress" class="guide-label" id="guide-count">0 of 3 steps confirmed</label>
+        <progress id="guide-progress" value="0" max="3"></progress>
+        <p class="fine">Progress is based on your own confirmations, not automatic detection.</p>
+      </div>
+      <div class="group guide-panel">
+        <h2 class="block-title">1. Get your profile</h2>
+        <p>Use your current configuration on the <a href="#profile">Profile screen</a>. Download in Safari on the device you want to set up.</p>
+        <a class="btn" href="#profile">Review and download</a>
+        <label class="guide-check"><input type="checkbox" id="guide-downloaded"> I downloaded my profile</label>
+        <p class="fine" id="guide-expiry">On iPhone and iPad, install within 8 minutes of downloading. If the prompt disappears, download again.</p>
+      </div>
+      <div class="group guide-panel">
+        <h2 class="block-title">2. Install in Settings</h2>
+        <ol class="guide-instructions" id="guide-ios">
+          <li>Open Settings and select Profile Downloaded.</li>
+          <li>Tap Install and follow Apple's prompts.</li>
+          <li>Confirm Quiet DNS appears in General › VPN &amp; Device Management.</li>
+        </ol>
+        <ol class="guide-instructions" id="guide-mac" hidden>
+          <li>Open the downloaded .mobileconfig file.</li>
+          <li>Go to System Settings › General › Device Management (or search for Profiles on older macOS versions).</li>
+          <li>Select the downloaded profile and follow the installation prompts.</li>
+        </ol>
+        <label class="guide-check"><input type="checkbox" id="guide-installed"> I can see Quiet DNS in Settings</label>
+      </div>
+      <div class="group guide-panel">
+        <h2 class="block-title">3. Verify your connection</h2>
+        <p>Open AdGuard's official diagnostics and look at the AdGuard DNS result. A public server result is evidence for that browser, not proof that every app uses Quiet DNS.</p>
+        <a class="btn" href="https://adguard.com/en/test.html" target="_blank" rel="noopener noreferrer">Open DNS diagnostics</a>
+        <label class="guide-check"><input type="checkbox" id="guide-verified"> The DNS test reported AdGuard DNS</label>
+        <p class="status" id="guide-result" role="status" aria-live="polite">Not yet verified by you.</p>
+      </div>
+      <section class="block" aria-labelledby="guide-help-title">
+        <h2 class="block-title" id="guide-help-title">Troubleshooting</h2>
+        <details><summary>Profile Downloaded is missing</summary><p>Return to Safari and download again. Only one profile can be waiting for installation. If installation is restricted by a parent, school or administrator, ask them for help.</p></details>
+        <details><summary>AdGuard DNS is not detected</summary><p>Check that Quiet DNS is listed in Settings and that the profile you intended to install was selected. VPNs, browser DNS, Private Relay and managed-device policies can affect results. Do not change existing security or management settings without permission.</p></details>
+        <details><summary>Some ads are still visible</summary><p>DNS filtering cannot reliably block ads served from the same domains as the content, including many video ads.</p></details>
+        <details><summary>A website or local device stopped working</summary><p>DNS filtering may block a domain or be unable to resolve a local-only name. Check the provider status and ask the network administrator for help if needed.</p><p><a href="https://status.adguard.com/" target="_blank" rel="noopener noreferrer">AdGuard service status</a></p></details>
+      </section>
+      <div class="group guide-panel">
+        <h2 class="block-title">Download health check</h2>
+        <p>Checks whether this website serves a valid Standard profile. It does not test your active DNS.</p>
+        <button class="btn" type="button" id="guide-health">Check profile download</button>
+        <p class="status" id="guide-health-result" role="status" aria-live="polite"></p>
+      </div>
+      <div class="actions"><button type="button" class="guide-reset" id="guide-reset">Reset setup checklist</button><p class="fine">Checklist progress stays in this browser session. No account required.</p></div>
     </section>
 
     <!-- Filters -->
@@ -156,7 +213,7 @@
     <section class="screen" id="screen-profile" aria-labelledby="title-profile" hidden>
       <div class="head">
         <h1 class="title" id="title-profile" tabindex="-1">Profile</h1>
-        <p class="intro">Download the profile for your current settings. Installing it updates the Quiet DNS entry already on your iPhone.</p>
+        <p class="intro">Download the profile for your current settings. It is designed to replace the Quiet DNS entry when installed again; device testing is still required.</p>
       </div>
       <p class="summary" id="summary"></p>
       <div class="group">
@@ -208,7 +265,7 @@
         <dl class="terms">
           <div><dt>Pause</dt><dd>Turn Quiet DNS off, then download and install the paused profile. This is experimental. Check your DNS afterwards.</dd></div>
           <div><dt>Resume</dt><dd>Turn Quiet DNS on, then download and install the profile again.</dd></div>
-          <div><dt>Remove</dt><dd>Open Settings › General › VPN &amp; Device Management, tap Quiet DNS, then tap Remove Profile. This always works.</dd></div>
+          <div><dt>Remove</dt><dd>Open Settings › General › VPN &amp; Device Management, tap Quiet DNS, then tap Remove Profile. If the profile is managed, ask your administrator.</dd></div>
         </dl>
       </section>
     </section>
@@ -250,10 +307,10 @@
       </div>
       <div class="group">
         <ul class="points">
-          <li>This website builds your profile in your browser. It doesn't save your choices or send them anywhere.</li>
+          <li>Profiles are built in your browser. Website preferences are stored locally, and the setup checklist stays in your browser session. Your configuration choices are not sent to Quiet.</li>
           <li>AdGuard DNS sees the domain names your iPhone looks up. Read AdGuard's privacy policy before you rely on it.</li>
           <li>While Quiet DNS is paused, your network's DNS sees those lookups again.</li>
-          <li>This page loads one font stylesheet from Google Fonts.</li>
+          <li>Quiet loads no external fonts or analytics. If you open the optional AdGuard diagnostics or service status link, that third-party site receives normal web requests.</li>
           <li>Quiet is not affiliated with AdGuard or Proton.</li>
         </ul>
       </div>
@@ -264,5 +321,6 @@
 
 <script src="core.js"></script>
 <script src="app.js"></script>
+<script src="guide.js"></script>
 </body>
 </html>

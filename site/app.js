@@ -1,7 +1,7 @@
 /* Quiet DNS setup: screens, settings and the profile download. Depends on core.js. */
 (function () {
   var TOGGLES = ["enabled", "block_ads", "block_adult", "use_tls", "bootstrap_ips", "failover"];
-  var SCREENS = ["home", "filters", "connection", "profile", "install", "privacy", "settings"];
+  var SCREENS = ["home", "guide", "filters", "connection", "profile", "install", "privacy", "settings"];
   var THEME_KEY = "quiet.theme";
   var KEYS_KEY = "quiet.showKeys";
   var FILTER_LABEL = {"default": "Standard", "family": "Family", "unfiltered": "Unfiltered"};
@@ -44,9 +44,9 @@
     $("note-block_ads").hidden = !state.block_adult;
 
     // Home screen widget
-    $("widget").classList.toggle("is-on", s.enabled);
-    $("w-title").textContent = s.enabled ? "Profile ready to configure" : "Pause profile selected";
-    $("w-sub").textContent = s.enabled ? ACTIVE_SUB[key] : "Lookups use your network's normal DNS.";
+    $("widget").classList.remove("is-on");
+    $("w-title").textContent = s.enabled ? "DNS configuration" : "Pause profile selected";
+    $("w-sub").textContent = s.enabled ? ACTIVE_SUB[key] : "The generated profile is configured to pause DNS.";
     $("w-meta").textContent = s.enabled
       ? FILTER_LABEL[key] + " filter, using " + transport
       : "Your settings are kept in the paused profile.";
