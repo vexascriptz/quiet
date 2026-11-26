@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ConsentText</key>
+	<dict>
+		<key>default</key>
+		<string>Lookups from this device go over an encrypted connection to AdGuard DNS, which blocks ads, trackers and phishing sites. DNS encryption protects these lookups in transit, but AdGuard DNS can see them. Other network traffic may still reveal the sites you visit. You can remove this profile any time in Settings &gt; General &gt; VPN &amp; Device Management.</string>
+	</dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>94.140.14.14</string>
+					<string>94.140.15.15</string>
+					<string>2a10:50c0::ad1:ff</string>
+					<string>2a10:50c0::ad2:ff</string>
+				</array>
+				<key>ServerURL</key>
+				<string>https://dns.adguard-dns.com/dns-query</string>
+			</dict>
+			<key>PayloadDescription</key>
+			<string>Encrypted DNS through AdGuard DNS. It blocks ads, trackers and phishing sites.</string>
+			<key>PayloadDisplayName</key>
+			<string>Quiet DNS</string>
+			<key>PayloadIdentifier</key>
+			<string>com.quiet.dns.settings</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>F5D2B0C1-7A83-4E96-9B21-6C8D4F0A2E17</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Encrypted DNS through AdGuard DNS. It blocks ads, trackers and phishing sites.</string>
+	<key>PayloadDisplayName</key>
+	<string>Quiet DNS</string>
+	<key>PayloadIdentifier</key>
+	<string>com.quiet.dns.profile</string>
+	<key>PayloadOrganization</key>
+	<string>Quiet</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>A7C3E912-5B64-4D8F-A120-9E6B3F7C2045</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
