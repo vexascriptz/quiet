@@ -578,3 +578,32 @@ body.hide-keys .key { display: none; }
 .clip-panel { padding: 20px; display: grid; gap: 16px; }
 .clip-panel .steps { margin: 0; }
 .clip-panel .btn { width: 100%; }
+
+/* Consumer UI: a short landing page, original teal dashboard, visual instructions. */
+:root { --sans: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.landing-head { gap: .85rem; }
+.landing-head .title { font-size: clamp(2.65rem, 9vw, 4rem); line-height: 1.04; letter-spacing: -.055em; }
+.small-label { font-size: .72rem; letter-spacing: .09em; font-weight: 700; opacity: .85; }
+.primary-action { display: flex; width: 100%; min-height: 3.25rem; align-items: center; justify-content: center; text-align: center; }
+.visual-steps { display: grid; gap: 12px; list-style: none; margin: .9rem 0; padding: 0; }
+.visual-step { display: grid; grid-template-columns: minmax(98px, 138px) minmax(0,1fr); align-items: center; gap: 15px; padding: 10px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+.step-art svg { width: 100%; height: auto; display: block; font-family: system-ui, sans-serif; }
+.step-copy { display: grid; gap: 4px; min-width: 0; }
+.step-index { color: var(--accent-text); font-size: .75rem; font-weight: 700; }
+.step-copy strong { font-size: 1rem; line-height: 1.25; }
+.step-copy p { color: var(--muted); font-size: .875rem; line-height: 1.45; }
+.visual-caption { font-size: .8rem; }
+#screen-home .widget { grid-template-columns: 1fr; }
+#screen-home .widget-main { grid-column: 1; }
+#screen-home .widget-foot { align-items: stretch; flex-direction: column; gap: .65rem; }
+#screen-home .widget-action { background: var(--accent-ink); color: var(--accent); border-radius: 14px; min-height: 48px; justify-content: center; padding: .75rem; text-decoration: none; white-space: normal; }
+#screen-home .widget:not(.is-on) .widget-action { background: var(--accent); color: var(--accent-ink); }
+.simple-actions a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 64px; padding: 14px 18px; text-decoration: none; color: var(--ink); }
+.simple-actions a + a { border-top: 1px solid var(--line); }
+.simple-actions small { display: block; color: var(--muted); font-size: .85rem; }
+.simple-actions a > span:last-child { color: var(--muted); font-size: 1.5rem; }
+.advanced-menu > summary, .technical-details > summary { padding: 16px 18px; cursor: pointer; font-weight: 600; }
+.advanced-menu nav { padding: 14px 10px; }
+.advanced-menu .row { border-top: 1px solid var(--line); }
+@media (min-width: 42rem) { .visual-steps { grid-template-columns: repeat(3,minmax(0,1fr)); } .visual-step { grid-template-columns: 1fr; align-content: start; } .step-copy { padding: 4px 5px 10px; } }
+@media (max-width: 340px) { .visual-step { grid-template-columns: 86px minmax(0,1fr); gap: 9px; } }

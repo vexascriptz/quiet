@@ -45,7 +45,7 @@
 
     // Home screen widget
     $("widget").classList.toggle("is-on", s.enabled);
-    $("w-title").textContent = s.enabled ? "Quiet DNS configuration" : "Pause profile selected";
+    $("w-title").textContent = s.enabled ? FILTER_LABEL[key] + " setup" : "Pause profile selected";
     $("w-sub").textContent = s.enabled ? ACTIVE_SUB[key] : "The generated profile is configured to pause DNS.";
     $("w-meta").textContent = s.enabled
       ? FILTER_LABEL[key] + " filter, using " + transport
@@ -66,7 +66,7 @@
     var standard = s.enabled && key === "default" && !s.use_tls && s.bootstrap_ips && !s.failover;
     $("standard-download").hidden = !standard;
     $("download").hidden = standard;
-    $("download").textContent = s.enabled ? "Download custom profile" : "Download paused profile";
+    $("download").textContent = s.enabled ? "Download Quiet DNS" : "Download paused profile";
     $("next-step").textContent = s.enabled
       ? "Install in Settings. Verify the profile is listed and test DNS afterwards."
       : "Install it to pause Quiet DNS. Install the normal profile again to turn it back on.";
@@ -173,7 +173,7 @@
   });
 
   applyTheme(readPref(THEME_KEY, "system"));
-  applyKeys(readPref(KEYS_KEY, "1") === "1");
+  applyKeys(readPref(KEYS_KEY, "0") === "1");
 
   render();
   show(current(), false);
