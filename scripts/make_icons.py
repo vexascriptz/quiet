@@ -1,72 +1,40 @@
-"""Draws the Quiet DNS home-screen icons into site/icons/.
-
-Run from the project folder:  python3 scripts/make_icons.py
-
-A ring with a centre dot on a solid teal square. iOS applies its own corner mask,
-so the icons are full-bleed squares with no transparency.
-"""
-
-from __future__ import annotations
-
+"""Generate Quiet's matching forest-green wave icons (standard library only)."""
 import math
 import struct
 import zlib
 from pathlib import Path
 
-PROJECT = Path(__file__).resolve().parent.parent
-OUT = PROJECT / "site" / "icons"
+OUT = Path(__file__).resolve().parent.parent / "site" / "icons"
+BACKGROUND = (20, 56, 36)
+FOREGROUND = (182, 227, 194)
 
-BACKGROUND = (11, 110, 106)  # #0B6E6A, the accent colour
-FOREGROUND = (255, 255, 255)
-SUPERSAMPLE = 3              # sub-pixel samples per axis, for smooth edges
-
-
-def _coverage_rows(size: int) -> list[list[float]]:
-    centre = size / 2
-    outer = 0.30 * size
-    inner = 0.205 * size
-    dot = 0.085 * size
-    steps = SUPERSAMPLE * SUPERSAMPLE
-    rows = []
-    for y in range(size):
-        row = []
-        for x in range(size):
-            hits = 0
-            for sy in range(SUPERSAMPLE):
-                for sx in range(SUPERSAMPLE):
-                    px = x + (sx + 0.5) / SUPERSAMPLE - centre
-                    py = y + (sy + 0.5) / SUPERSAMPLE - centre
-                    d = math.hypot(px, py)
-                    if inner <= d <= outer or d <= dot:
-                        hits += 1
-            row.append(hits / steps)
-        rows.append(row)
-    return rows
-
-
-def _png(size: int, coverage: list[list[float]]) -> bytes:
+def make_icon(n):
+    points = []
+    for i in range(121):
+        t = i / 120
+        u = 1 - t
+        points.append((u**3*12+3*u*u*t*23+3*u*t*t*36+t**3*52,
+                       u**3*34+3*u*u*t*12+3*u*t*t*52+t**3*30))
+    palette = bytes(round(a+(b-a)*k/3) for k in range(4) for a,b in zip(BACKGROUND,FOREGROUND))
     raw = bytearray()
-    for row in coverage:
-        raw.append(0)  # filter type: none
-        for t in row:
-            for i in range(3):
-                raw += bytes([round(BACKGROUND[i] + (FOREGROUND[i] - BACKGROUND[i]) * t)])
-
-    def chunk(tag: bytes, data: bytes) -> bytes:
-        return (struct.pack(">I", len(data)) + tag + data
-                + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF))
-
-    header = struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)  # 8-bit RGB
-    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
-            + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b""))
-
-
-def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    for name, size in [("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)]:
-        (OUT / name).write_bytes(_png(size, _coverage_rows(size)))
-        print(f"wrote {OUT / name} ({size}x{size})")
-
+    for y in range(n):
+        raw.append(0)
+        byte = 0
+        for x in range(n):
+            px, py = (x+.5)*64/n, (y+.5)*64/n
+            distance = math.sqrt(min((a-px)**2+(b-py)**2 for a,b in points)) if 6<px<58 and 15<py<50 else 1e9
+            value = max(0,min(3,math.floor((4+32/n-distance)*n/64*3+.5)))
+            byte = (byte<<2)|value
+            if x%4==3:
+                raw.append(byte)
+                byte=0
+    def chunk(tag,data):
+        return struct.pack(">I",len(data))+tag+data+struct.pack(">I",zlib.crc32(tag+data)&0xffffffff)
+    return (b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",n,n,2,3,0,0,0))
+            +chunk(b"PLTE",palette)+chunk(b"IDAT",zlib.compress(raw,0))+chunk(b"IEND",b""))
 
 if __name__ == "__main__":
-    main()
+    OUT.mkdir(parents=True,exist_ok=True)
+    for name,n in (("apple-touch-icon.png",180),("icon-192.png",192),("icon-512.png",512)):
+        (OUT/name).write_bytes(make_icon(n))
+        print(f"wrote {name}")
