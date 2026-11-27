@@ -26,7 +26,7 @@ python3 -m quiet profile -o my.mobileconfig --adult --tls
 python3 -m quiet wg my-tunnel.conf -o ~/Desktop/quiet-tunnel.conf
 ```
 
-Open the public GitHub Pages site in Safari on iPhone or iPad, download the separate Quiet Web Clip profile, install it in Settings, then launch Quiet from its Home Screen icon. The full-screen web app displays the original six-tile dashboard. Browser tabs display the installer instead. DNS profiles are configured and installed separately, with Apple's confirmation prompts.
+Open the public GitHub Pages site in Safari on iPhone or iPad. Use Share → Add to Home Screen, enable Open as Web App if shown, tap Add, then launch Quiet from the Home Screen. No separate configuration profile is required for the website.
 
 ## One entry on iPhone
 
@@ -63,10 +63,6 @@ The download health check validates the hosted Standard profile's basic XML stru
 
 Real Apple-device installation, replacement and signed distribution still need verification.
 
-## Web Clip onboarding
-The Web Clip profile (`site/profiles/Quiet-Web-Clip.mobileconfig`) contains a single `com.apple.webClip.managed` payload, a PNG icon, a stable identifier, and the canonical GitHub Pages URL. It is removable and does not configure DNS. It must remain separate from DNS profiles so replacing DNS settings does not replace the icon. For a different host, update the Web Clip URL before publishing.
 
-The website checks standalone display mode before showing the dashboard. This is a UX gate only: iOS does not expose a public API to prove that a particular Web Clip profile is installed. A manually added Home Screen web app can also report standalone mode. Public static profile URLs cannot be access-controlled by this gate. Removing the icon does not remove a separately installed DNS profile. Test installation, standalone detection, and DNS downloads on physical iOS devices before shipping.
-
-## Simplified visual setup
-The Safari landing page guides people to install the removable Web Clip first, with three original Settings/Home Screen diagrams. The standalone dashboard retains its teal widget, with one primary DNS setup action and technical controls in Advanced settings. The DNS installation page repeats the visual guide. These diagrams are illustrations, not screenshots from a physical iPhone. Apple's official installation guide is linked. The Home Screen gate remains unchanged and is not an OS-level enforcement mechanism.
+## Home Screen onboarding
+Quiet uses Safari's built-in Add to Home Screen flow, not a separate Web Clip profile. DNS is installed separately. Browser tabs see onboarding; standalone mode displays the dashboard. This is a UX gate, not OS-level enforcement. The default palette is black and forest green. The Safari visual is an illustration, not a captured screenshot. Physical device installation and download behavior remain unverified.

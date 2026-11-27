@@ -45,7 +45,7 @@
 
     // Home screen widget
     $("widget").classList.toggle("is-on", s.enabled);
-    $("w-title").textContent = s.enabled ? FILTER_LABEL[key] + " setup" : "Pause profile selected";
+    $("w-title").textContent = s.enabled ? FILTER_LABEL[key] : "Pause profile selected";
     $("w-sub").textContent = s.enabled ? ACTIVE_SUB[key] : "The generated profile is configured to pause DNS.";
     $("w-meta").textContent = s.enabled
       ? FILTER_LABEL[key] + " filter, using " + transport
@@ -172,7 +172,7 @@
     savePref(KEYS_KEY, $("show_keys").checked ? "1" : "0");
   });
 
-  applyTheme(readPref(THEME_KEY, "system"));
+  applyTheme(readPref(THEME_KEY, "dark"));
   applyKeys(readPref(KEYS_KEY, "0") === "1");
 
   render();

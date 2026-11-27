@@ -42,7 +42,7 @@ class SiteAssetTests(unittest.TestCase):
         self.assertIn("home", screens)
         for name in set(re.findall(r'href="#([a-z]*)"', self.html)):
             with self.subTest(link=name):
-                self.assertIn(name, screens)
+                self.assertTrue(name in screens or f'id="{name}"' in self.html)
 
     def test_every_screen_has_a_focusable_title_for_keyboard_and_screen_reader_users(self):
         screens = re.findall(r'<section class="screen" id="screen-([a-z]+)"', self.html)

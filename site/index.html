@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quiet DNS Setup</title>
+<title>Quiet — A quieter internet</title>
+<meta name="theme-color" content="#080a09">
 <meta name="description" content="Build an encrypted, filtered DNS profile for iPhone. Choose your filters, download the profile, and install it.">
-<meta name="theme-color" content="#0B6E6A" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0C1113" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Quiet DNS">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B6E6A'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.7' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="icons/quiet.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 </head>
 <body data-screen="home">
@@ -31,28 +30,41 @@
 
 <noscript><p class="wrap">This page needs JavaScript to build the profile.</p></noscript>
 
-<div class="wrap clip-landing" id="clip-landing">
-  <header class="bar"><span class="brand"><span class="mark" aria-hidden="true"></span>Quiet</span></header>
-  <main class="screen" aria-labelledby="clip-title">
-    <div class="head landing-head">
-      <img class="clip-icon" src="icons/apple-touch-icon.png" width="76" height="76" alt="">
-      <p class="small-label">FOR IPHONE &amp; IPAD</p>
-      <h1 class="title" id="clip-title">Less noise.<br>More internet.</h1>
-      <p class="intro">Quiet helps block ads and trackers and encrypts DNS lookups. Start by adding Quiet to your Home Screen.</p>
-      <a class="btn primary-action" href="profiles/Quiet-Web-Clip.mobileconfig">Add Quiet to my Home Screen</a>
-      <p class="fine">Free. No account. This first download adds only a removable website icon.</p>
-    </div>
-    <section aria-labelledby="clip-steps-title">
-      <h2 class="block-title" id="clip-steps-title">After downloading</h2>
-      <ol class="visual-steps" aria-label="Install the Quiet Home Screen icon">
-<li class="visual-step"><div class="step-art"><svg viewBox="0 0 160 132" role="img" aria-label="Illustration of Settings with Profile Downloaded highlighted"><rect width="160" height="132" rx="18" fill="#e5ece9"/><rect x="34" y="8" width="92" height="124" rx="14" fill="#fff" stroke="#cad5d0"/><rect x="66" y="14" width="28" height="4" rx="2" fill="#283d38"/><text x="43" y="36" font-size="11" font-weight="700" fill="#23332f">Settings</text><rect x="43" y="44" width="74" height="22" rx="5" fill="#edf1ef"/><circle cx="51" cy="55" r="5" fill="#b7c9c0"/><path d="M61 52h42m-42 6h24" stroke="#b7c9c0" stroke-width="3" stroke-linecap="round"/><rect x="41" y="72" width="78" height="19" rx="5" fill="#d6efea" stroke="#087770" stroke-width="1.5"/><text x="45" y="84" font-size="7.5" font-weight="700" fill="#075d56">Profile Downloaded</text><path d="M112 79l3 3-3 3" fill="none" stroke="#087770" stroke-width="1.5"/><path d="M46 102h65m-65 10h48" stroke="#d9e3de" stroke-width="5" stroke-linecap="round"/><circle cx="119" cy="86" r="8" fill="#087770" stroke="#fff" stroke-width="2"/><path d="M116 86l2 2 4-5" fill="none" stroke="#fff" stroke-width="1.5"/></svg></div><div class="step-copy"><span class="step-index">Step 1</span><strong>Open Settings</strong><p>After downloading, tap Profile Downloaded near the top.</p></div></li>
-<li class="visual-step"><div class="step-art"><svg viewBox="0 0 160 132" role="img" aria-label="Illustration of an install profile screen with Install highlighted"><rect width="160" height="132" rx="18" fill="#e5ece9"/><rect x="34" y="8" width="92" height="124" rx="14" fill="#fff" stroke="#cad5d0"/><rect x="66" y="14" width="28" height="4" rx="2" fill="#283d38"/><text x="42" y="34" font-size="7.5" fill="#50625b">Cancel</text><rect x="94" y="25" width="27" height="15" rx="5" fill="#087770"/><text x="98" y="35" font-size="8" fill="#fff" font-weight="700">Install</text><text x="44" y="51" font-size="9" font-weight="700" fill="#23332f">Install Profile</text><rect x="67" y="59" width="25" height="25" rx="7" fill="#087770"/><circle cx="79.5" cy="71.5" r="7" stroke="#fff" stroke-width="2" fill="none"/><circle cx="79.5" cy="71.5" r="2" fill="#fff"/><text x="80" y="96" text-anchor="middle" font-size="9" font-weight="700" fill="#23332f">Quiet</text><path d="M51 107h58m-49 7h40" stroke="#d9e3de" stroke-width="4" stroke-linecap="round"/></svg></div><div class="step-copy"><span class="step-index">Step 2</span><strong>Tap Install</strong><p>Follow Apple’s prompts to add the Quiet icon.</p></div></li>
-<li class="visual-step"><div class="step-art"><svg viewBox="0 0 160 132" role="img" aria-label="Illustration of a Home Screen with the Quiet icon highlighted"><rect width="160" height="132" rx="18" fill="#e5ece9"/><rect x="34" y="8" width="92" height="124" rx="14" fill="#c5ded5" stroke="#b6c9c1"/><rect x="66" y="14" width="28" height="4" rx="2" fill="#283d38"/><g fill="#f7faf9"><rect x="44" y="31" width="19" height="19" rx="5"/><rect x="70" y="31" width="19" height="19" rx="5"/><rect x="96" y="31" width="19" height="19" rx="5"/><rect x="44" y="59" width="19" height="19" rx="5"/><rect x="70" y="59" width="19" height="19" rx="5"/></g><rect x="93" y="56" width="25" height="25" rx="7" fill="none" stroke="#087770" stroke-width="1.5"/><rect x="96" y="59" width="19" height="19" rx="5" fill="#087770"/><circle cx="105.5" cy="68.5" r="5.5" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="105.5" cy="68.5" r="1.8" fill="#fff"/><text x="105" y="92" text-anchor="middle" font-size="8" font-weight="700" fill="#174039">Quiet</text><rect x="43" y="108" width="74" height="17" rx="8" fill="#ffffff88"/></svg></div><div class="step-copy"><span class="step-index">Step 3</span><strong>Open Quiet</strong><p>Go back to your Home Screen and tap Quiet.</p></div></li>
-</ol>
-      <p class="fine visual-caption">Illustrations; your Settings screen may look slightly different. <a href="https://support.apple.com/en-us/102400" target="_blank" rel="noopener noreferrer">Apple’s official guide</a>.</p>
+<div class="wrap welcome" id="clip-landing">
+  <header class="bar landing-bar"><span class="brand"><span class="wave-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 34C23 12 36 52 52 30" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg></span>Quiet<span class="brand-dot">.</span></span><span class="platform">FOR IPHONE &amp; IPAD</span></header>
+  <main class="landing-content" aria-labelledby="clip-title">
+    <section class="intro-hero">
+      <div class="hero-emblem"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 34C23 12 36 52 52 30" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg></div>
+      <p class="overline">QUIET DNS</p>
+      <h1 id="clip-title">A little less<br><span>noise.</span></h1>
+      <p class="hero-description">Fewer ads. Fewer trackers.<br>Encrypted DNS, without an extra app.</p>
+      <a class="btn landing-cta" href="#addquiet">Add Quiet <span aria-hidden="true">↗</span></a>
+      <p class="hero-note">Free to use · No account needed</p>
     </section>
-    <details><summary>Need help?</summary><p>Use Safari on an iPhone or iPad. If Profile Downloaded disappears, download again; iOS removes pending profiles after eight minutes. If your device is managed or installation is restricted, ask its administrator or parent.</p><p>Already installed? Open the Quiet icon instead of this browser tab.</p></details>
-    <p class="foot">Quiet is a website, not a native app. Device installation is not yet verified.</p>
+    <section class="add-guide" id="addquiet" aria-labelledby="add-title">
+      <div class="guide-heading"><span class="overline">01 / GET STARTED</span><h2 id="add-title">Make yourself at home.</h2><p>Open this page in Safari. Add Quiet to your Home Screen before setting up DNS.</p></div>
+      <div class="install-visual" role="img" aria-label="Illustration: Safari Share menu with Add to Home Screen highlighted">
+        <div class="phone-frame">
+          <div class="phone-top"><span>9:41</span><span>•••</span></div>
+          <div class="mini-site"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 34C23 12 36 52 52 30" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg><span>Quiet.</span></div>
+          <div class="share-sheet">
+            <div class="sheet-grip"></div><div class="sheet-title">Quiet <span>×</span></div>
+            <div class="sheet-address">vexascriptz.github.io</div>
+            <div class="sheet-line"><span>Copy</span><span>⧉</span></div>
+            <div class="sheet-line highlight"><span>Add to Home Screen</span><span>＋</span></div>
+          </div>
+          <div class="phone-toolbar"><span>‹</span><span class="share-target"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>⋯</span></div>
+        </div>
+        <span class="visual-tip">Find Add to Home Screen in Safari’s Share menu.</span>
+      </div>
+      <ol class="onboarding-list">
+        <li><span>1</span><div><strong>Tap Share</strong><p>Find Share in Safari’s toolbar or page menu.</p></div></li>
+        <li><span>2</span><div><strong>Add to Home Screen</strong><p>Scroll down and choose this option.</p></div></li>
+        <li><span>3</span><div><strong>Open as Web App, then Add</strong><p>If shown, keep Open as Web App enabled. Launch Quiet using its new icon.</p></div></li>
+      </ol>
+      <p class="fine">Illustrated guide. <a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios" target="_blank" rel="noopener noreferrer">Apple’s instructions</a>.</p>
+    </section>
+    <footer class="landing-footer"><span>Quiet.</span><details><summary>What does Quiet do?</summary><p>Quiet creates an Apple DNS profile using AdGuard DNS. It can block many ad and tracker domains, but not every ad. Adding the website to your Home Screen does not itself change DNS.</p></details></footer>
   </main>
 </div>
 
@@ -60,7 +72,7 @@
 
   <header class="bar">
     <a class="back" href="#home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg>Home</a>
-    <span class="brand"><span class="mark" aria-hidden="true"></span>Quiet</span>
+    <span class="brand"><span class="wave-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 34C23 12 36 52 52 30" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg></span>Quiet<span class="brand-dot">.</span></span>
   </header>
 
   <main>
@@ -68,17 +80,17 @@
     <!-- Home screen -->
     <section class="screen" id="screen-home" aria-labelledby="title-home">
       <div class="head">
-        <h1 class="title" id="title-home" tabindex="-1">Quiet DNS</h1>
+        <h1 class="title" id="title-home" tabindex="-1">Your Quiet.</h1><p class="intro">A simple way to set up encrypted DNS.</p>
       </div>
 
       <section class="widget" id="widget" aria-labelledby="w-title">
         <div class="widget-main">
-          <p class="small-label">YOUR SELECTED SETUP</p><h2 class="widget-title" id="w-title">Standard</h2>
+          <div class="dashboard-wave"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 34C23 12 36 52 52 30" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg></div><p class="small-label">SELECTED CONFIGURATION</p><h2 class="widget-title" id="w-title">Standard</h2>
           <p class="widget-sub" id="w-sub">Designed to block ads and trackers after installation.</p>
         </div>
         <div class="widget-foot">
           <p id="w-meta">Standard filter, using HTTPS</p>
-          <a class="widget-action" href="#profile">Set up Quiet DNS</a>
+          <a class="widget-action" href="#profile">Set up DNS <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -93,7 +105,7 @@
           <li><a class="tile" href="#settings"><span class="tile-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-settings"/></svg></span><span>Settings</span></a></li>
         </ul>
       </nav></details>
-      <p class="foot">Your selection is not live protection. Install the DNS profile and check your connection.</p>
+      <p class="foot">Install the profile to apply your selected settings. Quiet cannot see your live DNS status.</p>
     </section>
 
     <!-- Guided setup -->
@@ -268,7 +280,7 @@
     <section class="screen" id="screen-install" aria-labelledby="title-install" hidden>
       <div class="head">
         <h1 class="title" id="title-install" tabindex="-1">Install Quiet DNS</h1>
-        <p class="intro">The Web Clip is separate from DNS. Install the DNS configuration in Settings using the steps below, or use the <a href="#guide">guided checklist</a>.</p>
+        <p class="intro">Your Home Screen icon opens Quiet. To apply DNS, download your profile and follow the steps below.</p>
       </div>
       <a class="btn primary-action" href="#profile">Download DNS profile</a>
       <ol class="visual-steps" aria-label="Install your DNS profile">
@@ -303,11 +315,11 @@
         <div class="pref">
           <span class="row-title" id="appearance-title">Appearance</span>
           <div class="segmented" role="radiogroup" aria-labelledby="appearance-title">
-            <label class="seg"><input type="radio" name="theme" value="system" checked><span>System</span></label>
+            <label class="seg"><input type="radio" name="theme" value="system"><span>System</span></label>
             <label class="seg"><input type="radio" name="theme" value="light"><span>Light</span></label>
-            <label class="seg"><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+            <label class="seg"><input type="radio" name="theme" value="dark" checked><span>Dark</span></label>
           </div>
-          <span class="row-desc">System follows the light or dark setting on your device.</span>
+          <span class="row-desc">Dark is the default. You can change it here.</span>
         </div>
         <label class="row">
           <span class="row-text">
@@ -342,7 +354,7 @@
   </main>
 </div>
 
-<script src="webclip.js"></script>
+<script src="launch.js"></script>
 <script src="core.js"></script>
 <script src="app.js"></script>
 <script src="guide.js"></script>
